@@ -18,7 +18,9 @@ on:
       target:
         description: "First apply on an empty state only: create the cluster first"
         type: choice
-        options: ["", "module.gke"]
+        # module.network.google_compute_router.router: with destroy, removes the
+        # Cloud NAT and its router only.
+        options: ["", "module.gke", "module.network.google_compute_router.router"]
         default: ""
       # Destroys instead of applying. With target=module.gke, only the cluster
       # and what depends on it go; network, registry and bootstrap stay.
